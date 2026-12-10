@@ -1,13 +1,13 @@
-# Last updated: 8/12/2026, 3:17:21 pm
+# Last updated: 10/12/2026, 5:46:52 pm
 class Solution:
-    def minSubArrayLen(self, target: int, nums: List[int]) -> int:
+    def minSubArrayLen(self, target: int, nums: list[int]) -> int:
+        min_size = float('inf')
         left = 0
-        currsum = 0
-        ans = float('inf')
+        win_total = 0
         for right in range(len(nums)):
-            currsum+=nums[right]
-            while currsum >= target:
-                ans = min(ans,right-left+1)
-                currsum-=nums[left]
+            win_total+=nums[right]
+            while win_total >=target:
+                min_size = min(min_size,right-left+1)
+                win_total-=nums[left]
                 left+=1
-        return 0 if ans == float('inf') else ans
+        return 0 if min_size == float('inf') else min_size
