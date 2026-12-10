@@ -1,20 +1,21 @@
-# Last updated: 10/12/2026, 3:50:24 pm
+# Last updated: 10/12/2026, 4:21:55 pm
 class Solution:
     def trap(self, height: list[int]) -> int:
         n = len(height)
-        left_max = [1]*n
-        right_max = [1]*n
-        left = 0
-        right = 0
+        left = 0 
+        right = n-1
+        left_max = 0
+        right_max = 0
         water = 0
-        for i in range(n):
-            left = max(left,height[i])
-            left_max[i] = left
-        for i in range(n-1,-1,-1):
-            right = max(right,height[i])
-            right_max[i] = right
-        for i in range(n):
-            water+=min(right_max[i],left_max[i])-height[i]
+        while left < right:
+            if height[left] < height[right]:
+                left_max = max(left_max,height[left])
+                water+=left_max - height[left]
+                left+=1
+            else:
+                right_max = max(right_max,height[right])
+                water+=right_max -height[right]
+                right-=1
         return water
 
              
